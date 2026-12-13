@@ -7,6 +7,9 @@ ALLOWED_ROOMS = [
     "!saIkajqWNtXpWmmPaT:chat.moekyun.me",
 ]
 
+# Set to False to disable media/file upload bridging entirely
+ENABLE_UPLOAD_BRIDGING = True
+
 # Uploader destinations to run on downloaded files
 UPLOAD_DESTINATIONS = [
     "imgbb", "nextcloud"

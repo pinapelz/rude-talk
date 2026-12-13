@@ -17,7 +17,13 @@ from nio import (
     RoomMessageText,
 )
 
-from constants import COMMAND_PREFIX, CREDENTIALS_FILE, AUTO_REPLY_FILE, DEVICE_NAME
+from constants import (
+    AUTO_REPLY_FILE,
+    COMMAND_PREFIX,
+    CREDENTIALS_FILE,
+    DEVICE_NAME,
+    ENABLE_UPLOAD_BRIDGING,
+)
 from teamspeak import fetch_ts_file
 from uploaders import upload_file
 
@@ -537,7 +543,10 @@ class MatrixBot:
 
         # Register event callbacks
         self.client.add_event_callback(self.on_message, RoomMessageText)
-        self.client.add_event_callback(self.on_file, RoomMessageMedia)
+        if ENABLE_UPLOAD_BRIDGING:
+            self.client.add_event_callback(self.on_file, RoomMessageMedia)
+        else:
+            print("Upload bridging is disabled (ENABLE_UPLOAD_BRIDGING = False)")
 
         print("Bot is running and listening for events...")
         try:
